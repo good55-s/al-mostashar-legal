@@ -24,17 +24,9 @@ export default function App() {
   const [fee, setFee] = useState(500);
 
   const themeClass = useMemo(
-    () => (dark ? 'dark app-royal-canvas text-slate-100' : 'bg-[#f8f7f4] text-slate-900 min-h-screen'),
+    () => (dark ? 'app-royal-canvas' : 'light-mode'),
     [dark],
   );
-
-  const openTab = (id: TabId) => {
-    if (id === 'owner' && !ownerIn) {
-      setTab('owner');
-      return;
-    }
-    setTab(id);
-  };
 
   const loginOwner = () => {
     if (pass.trim() === OWNER_PASS) {
@@ -76,7 +68,7 @@ export default function App() {
             key={t.id}
             type="button"
             className={`tab-pill ${tab === t.id ? 'active' : ''}`}
-            onClick={() => openTab(t.id)}
+            onClick={() => setTab(t.id)}
           >
             {t.label}
           </button>
@@ -88,10 +80,9 @@ export default function App() {
           <section className="glass-panel p-6 space-y-3">
             <h2 className="font-cairo text-xl text-amber-400">المنصة تعمل</h2>
             <p className="leading-8 opacity-90">
-              تم ربط GitHub مع Vercel. هذه الواجهة الإنتاجية تعرض هيكل التبويبات والتصميم الفاخر ولوحة المالك.
-              يتم استكمال رفع قاعدة المواد القانونية الكاملة (العقوبات · الإجراءات · المدني · النقض) على نفس الرابط.
+              تم ربط GitHub مع Vercel بنجاح. هذه الواجهة الإنتاجية تعرض التبويبات والتصميم ولوحة المالك مع صلاحيات الإضافة والتعديل.
             </p>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid sm:grid-cols-2">
               {["الدستور والتشريعات", "العقوبات والإجراءات", "أحكام النقض", "لوحة المالك"].map((x) => (
                 <div key={x} className="rounded-xl border border-white/10 bg-black/20 p-4">
                   <div className="font-semibold text-amber-400">{x}</div>
@@ -136,7 +127,7 @@ export default function App() {
         )}
 
         {tab === 'owner' && !ownerIn && (
-          <section className="glass-panel p-6 space-y-4 max-w-md">
+          <section className="glass-panel p-6 space-y-4" style={{ maxWidth: 420 }}>
             <h2 className="font-cairo text-xl text-amber-400">دخول لوحة المالك</h2>
             <p className="text-sm opacity-80">محمية بكلمة مرور المالك. الصلاحيات: إضافة/تعديل/حذف المحامين والأسعار.</p>
             <input
@@ -144,9 +135,10 @@ export default function App() {
               value={pass}
               onChange={(e) => setPass(e.target.value)}
               placeholder="كلمة مرور المالك"
-              className="w-full rounded-xl border border-amber-700/40 bg-black/30 px-3 py-2 outline-none"
+              className="w-full rounded-xl border border-amber-700/40 bg-black/30 px-4 py-4"
+              style={{ padding: '10px 12px' }}
             />
-            <button type="button" onClick={loginOwner} className="rounded-xl bg-amber-600 px-4 py-2 font-semibold text-white">
+            <button type="button" onClick={loginOwner} className="rounded-xl bg-amber-600 text-white font-semibold" style={{ padding: '10px 16px' }}>
               دخول
             </button>
             <p className="text-xs opacity-60">للتجربة: mostashar-owner</p>
@@ -167,13 +159,14 @@ export default function App() {
                   value={newLawyer}
                   onChange={(e) => setNewLawyer(e.target.value)}
                   placeholder="اسم المحامي"
-                  className="flex-1 min-w-[180px] rounded-xl border border-white/15 bg-black/25 px-3 py-2"
+                  className="flex-1 rounded-xl border border-white/15 bg-black/25"
+                  style={{ padding: '10px 12px', minWidth: 180 }}
                 />
-                <button type="button" onClick={addLawyer} className="rounded-xl bg-emerald-600 px-4 py-2 text-white">إضافة</button>
+                <button type="button" onClick={addLawyer} className="rounded-xl bg-emerald-600 text-white" style={{ padding: '10px 16px' }}>إضافة</button>
               </div>
               <ul className="space-y-2">
                 {lawyers.map((name) => (
-                  <li key={name} className="flex items-center justify-between rounded-xl border border-white/10 px-3 py-2">
+                  <li key={name} className="flex items-center justify-between rounded-xl border border-white/10" style={{ padding: '10px 12px' }}>
                     <span>{name}</span>
                     <button type="button" onClick={() => removeLawyer(name)} className="text-rose-400 text-sm">حذف</button>
                   </li>
@@ -188,13 +181,14 @@ export default function App() {
                 type="number"
                 value={fee}
                 onChange={(e) => setFee(Number(e.target.value) || 0)}
-                className="w-40 rounded-xl border border-white/15 bg-black/25 px-3 py-2"
+                className="w-40 rounded-xl border border-white/15 bg-black/25"
+                style={{ padding: '10px 12px' }}
               />
               <p className="text-sm opacity-75">القيمة الحالية: <strong className="text-amber-400">{fee}</strong> ج.م</p>
             </div>
 
             <p className="text-sm opacity-70 leading-7">
-              الصلاحيات المتاحة في النسخة الكاملة: باقات VIP، تأسيس الشركات، المدفوعات، قبول طلبات الانضمام، المستندات، والمحفظة.
+              الصلاحيات في النسخة الكاملة: باقات VIP، تأسيس الشركات، المدفوعات، قبول طلبات الانضمام، المستندات، والمحفظة.
             </p>
           </section>
         )}

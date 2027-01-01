@@ -1,37 +1,27 @@
-@import "tailwindcss";
-
-@layer base {
-  html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; background-color: #0b1120; }
-  html:not(.dark), html:not(.dark) body, html:not(.dark) #root { background-color: #f8f7f4; }
-  body { font-family: 'Tajawal', system-ui, sans-serif; color: #f1f5f9; margin: 0; line-height: 1.65; }
-  html:not(.dark) body { color: #0f172a; }
-  h1,h2,h3,h4,.font-cairo { font-family: 'Cairo', 'Tajawal', sans-serif; letter-spacing: -0.01em; }
-  .font-legal { font-family: 'Amiri', Georgia, serif; }
+html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; margin: 0; }
+body {
+  font-family: 'Tajawal', system-ui, sans-serif;
+  color: #f1f5f9;
+  line-height: 1.65;
+  background: #09101f;
 }
-
+.font-cairo { font-family: 'Cairo', 'Tajawal', sans-serif; letter-spacing: -0.01em; }
 .app-royal-canvas {
+  min-height: 100vh;
   background-color: #09101f;
   background-image:
     radial-gradient(ellipse 65% 45% at 88% -5%, rgba(217, 119, 6, 0.16) 0%, transparent 62%),
     radial-gradient(ellipse 55% 42% at 10% 4%, rgba(37, 99, 235, 0.16) 0%, transparent 60%),
     radial-gradient(ellipse 50% 40% at 50% 55%, rgba(5, 150, 105, 0.08) 0%, transparent 65%),
-    radial-gradient(ellipse 45% 35% at 85% 92%, rgba(190, 24, 93, 0.10) 0%, transparent 65%),
     linear-gradient(180deg, #09101f 0%, #0d1629 100%);
   background-attachment: fixed;
-  min-height: 100vh;
 }
-
 .glass-panel {
   background: rgba(15, 23, 42, 0.72);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(212, 160, 57, 0.18);
   border-radius: 1rem;
 }
-html:not(.dark) .glass-panel {
-  background: rgba(255, 255, 255, 0.82);
-  border-color: rgba(180, 83, 9, 0.15);
-}
-
 .tab-pill {
   border: 1px solid rgba(148, 163, 184, 0.25);
   background: rgba(2, 6, 23, 0.4);
@@ -46,3 +36,68 @@ html:not(.dark) .glass-panel {
   background: rgba(217, 119, 6, 0.18);
   color: #fbbf24;
 }
+.light-mode { background: #f8f7f4; color: #0f172a; min-height: 100vh; }
+.light-mode .glass-panel { background: rgba(255,255,255,0.85); border-color: rgba(180,83,9,0.15); color: #0f172a; }
+.light-mode .tab-pill { color: #0f172a; background: rgba(255,255,255,0.7); }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.max-w-5xl { max-width: 64rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-1 { margin-top: 0.25rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.p-6 { padding: 1.5rem; }
+.p-4 { padding: 1rem; }
+.pb-8 { padding-bottom: 2rem; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.space-y-5 > * + * { margin-top: 1.25rem; }
+.grid { display: grid; gap: 0.75rem; }
+@media (min-width: 640px) { .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.text-2xl { font-size: 1.5rem; }
+.text-xl { font-size: 1.25rem; }
+.text-sm { font-size: 0.875rem; }
+.text-xs { font-size: 0.75rem; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.text-amber-500 { color: #f59e0b; }
+.text-amber-400 { color: #fbbf24; }
+.text-amber-300 { color: #fcd34d; }
+.text-white { color: #fff; }
+.text-rose-400 { color: #fb7185; }
+.opacity-60 { opacity: 0.6; }
+.opacity-70 { opacity: 0.7; }
+.opacity-75 { opacity: 0.75; }
+.opacity-80 { opacity: 0.8; }
+.opacity-90 { opacity: 0.9; }
+.opacity-50 { opacity: 0.5; }
+.leading-7 { line-height: 1.75; }
+.leading-8 { line-height: 2; }
+.text-center { text-align: center; }
+.list-disc { list-style: disc; }
+.pr-5 { padding-right: 1.25rem; }
+.w-full { width: 100%; }
+.w-40 { width: 10rem; }
+.flex-1 { flex: 1 1 0%; }
+.min-w-180 { min-width: 180px; }
+.rounded-xl { border-radius: 0.75rem; }
+.border { border-width: 1px; border-style: solid; }
+.border-amber-700\/40 { border-color: rgba(180, 83, 9, 0.4); }
+.border-white\/10 { border-color: rgba(255,255,255,0.1); }
+.border-white\/15 { border-color: rgba(255,255,255,0.15); }
+.bg-black\/20 { background: rgba(0,0,0,0.2); }
+.bg-black\/25 { background: rgba(0,0,0,0.25); }
+.bg-black\/30 { background: rgba(0,0,0,0.3); }
+.bg-amber-600 { background: #d97706; }
+.bg-emerald-600 { background: #059669; }
+.outline-none { outline: none; }
+button, input { font: inherit; }
