@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: #0b1120;
+  }
+  html:not(.dark), html:not(.dark) body, html:not(.dark) #root {
+    background-color: #f8f7f4;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: 'Tajawal', system-ui, sans-serif;
+    color: #f1f5f9;
+    margin: 0;
+    line-height: 1.6;
+  }
+  html:not(.dark) body { color: #0f172a; }
+  h1, h2, h3, h4, h5, h6, .font-cairo {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .font-legal { font-family: 'Amiri', Georgia, serif; }
+  button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid #b45309;
+    outline-offset: 2px;
+  }
+}
+
+.app-royal-canvas {
+  background-color: #09101f;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 88% -5%, rgba(217, 119, 6, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 42% at 10% 4%, rgba(37, 99, 235, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 55%, rgba(5, 150, 105, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 35% at 85% 92%, rgba(190, 24, 93, 0.10) 0%, transparent 65%),
+    linear-gradient(180deg, #09101f 0%, #0d1629 100%);
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 160, 57, 0.18);
+  border-radius: 1rem;
+}
+
+html:not(.dark) .glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(180, 83, 9, 0.15);
+}
